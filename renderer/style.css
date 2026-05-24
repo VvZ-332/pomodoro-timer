@@ -1,0 +1,255 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --color-work: #e74c3c;
+  --color-short-break: #2ecc71;
+  --color-long-break: #3498db;
+  --bg: #1a1a2e;
+  --card-bg: #16213e;
+  --text: #eee;
+  --subtext: #999;
+  --ring-bg: rgba(255,255,255,0.08);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: transparent;
+  color: var(--text);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: none;
+  -webkit-app-region: no-drag;
+}
+
+/* Titlebar */
+#titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: rgba(0,0,0,0.3);
+  -webkit-app-region: drag;
+}
+
+#titlebar-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--subtext);
+  letter-spacing: 0.5px;
+}
+
+#titlebar-controls {
+  display: flex;
+  gap: 6px;
+  -webkit-app-region: no-drag;
+}
+
+#titlebar-controls button {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--subtext);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+#titlebar-controls button:hover {
+  background: rgba(255,255,255,0.1);
+  color: var(--text);
+}
+
+#btn-close:hover {
+  background: #e74c3c !important;
+  color: #fff !important;
+}
+
+/* App container */
+#app {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  border-radius: 0 0 12px 12px;
+}
+
+/* Card */
+#card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 30px;
+}
+
+/* Progress ring */
+#progress-container {
+  position: relative;
+  width: 220px;
+  height: 220px;
+}
+
+#progress-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: var(--ring-bg);
+  stroke-width: 6;
+}
+
+.ring-fill {
+  fill: none;
+  stroke: var(--color-work);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 534;
+  stroke-dashoffset: 0;
+  transition: stroke 0.4s, stroke-dashoffset 1s linear;
+}
+
+/* Timer display */
+#timer-display {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+#time-text {
+  font-size: 42px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 2px;
+}
+
+#mode-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--subtext);
+}
+
+/* Session counter */
+#session-info {
+  margin-top: -8px;
+}
+
+#session-counter {
+  font-size: 13px;
+  color: var(--subtext);
+  letter-spacing: 0.5px;
+}
+
+/* Controls */
+#controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+#controls button {
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+#btn-start {
+  width: 64px;
+  height: 64px;
+  background: var(--color-work);
+  color: #fff;
+}
+
+#btn-start:hover {
+  transform: scale(1.08);
+  filter: brightness(1.1);
+}
+
+#btn-start:active {
+  transform: scale(0.96);
+}
+
+#btn-reset,
+#btn-skip {
+  width: 40px;
+  height: 40px;
+  background: rgba(255,255,255,0.08);
+  color: var(--subtext);
+}
+
+#btn-reset:hover,
+#btn-skip:hover {
+  background: rgba(255,255,255,0.15);
+  color: var(--text);
+}
+
+/* Options */
+#options {
+  margin-top: 4px;
+}
+
+#ontop-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--subtext);
+  cursor: pointer;
+}
+
+#ontop-toggle input {
+  accent-color: var(--color-work);
+}
+
+/* State overrides */
+body.work .ring-fill { stroke: var(--color-work); }
+body.work #btn-start { background: var(--color-work); }
+body.work #ontop-toggle input { accent-color: var(--color-work); }
+
+body.short-break .ring-fill { stroke: var(--color-short-break); }
+body.short-break #btn-start { background: var(--color-short-break); }
+body.short-break #ontop-toggle input { accent-color: var(--color-short-break); }
+
+body.long-break .ring-fill { stroke: var(--color-long-break); }
+body.long-break #btn-start { background: var(--color-long-break); }
+body.long-break #ontop-toggle input { accent-color: var(--color-long-break); }
+
+/* Pulse animation at cooldown */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+body.cooldown #time-text {
+  animation: pulse 0.6s ease-in-out infinite;
+}
+
+/* Smooth transitions */
+#btn-start, .ring-fill {
+  transition: background 0.4s, stroke 0.4s, transform 0.15s;
+}
